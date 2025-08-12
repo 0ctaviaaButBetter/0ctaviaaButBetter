@@ -1,0 +1,181 @@
+:root {
+  --taskbar-height: 40px;
+  --window-bg-start: #e9efff;
+  --window-bg-end: #d0d8f7;
+}
+
+/* base */
+html,body { height:100%; margin:0; }
+body {
+  font-family: 'VT323', monospace;
+  background: url('https://archive.org/download/windows-xp-bliss-wallpaper/windows-xp-bliss-4k-lu-1920x1080.jpg') center/cover no-repeat fixed;
+  overflow: hidden;
+}
+
+.desktop {
+  width: 100vw;
+  height: calc(100vh - var(--taskbar-height));
+  position: relative;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+/* icons */
+.icon {
+  width: 90px;
+  text-align: center;
+  color: white;
+  cursor: pointer;
+  margin: 12px;
+  display: inline-block;
+  user-select: none;
+}
+.icon img { width: 64px; height: 64px; filter: drop-shadow(0 0 3px rgba(0,0,0,0.6)); }
+.icon span { display:block; margin-top:6px; font-size:14px; color:white; text-shadow: 1px 1px 2px black; }
+
+/* windows */
+.window {
+  display: none;
+  position: absolute;
+  top: 80px;
+  left: 80px;
+  width: 340px;
+  min-width: 220px;
+  background: linear-gradient(135deg, var(--window-bg-start), var(--window-bg-end));
+  border: 2px solid #333;
+  border-radius: 6px;
+  box-shadow: 6px 6px 18px rgba(0,0,0,0.55);
+  z-index: 10;
+  resize: both;
+  overflow: auto;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+  opacity: 0;
+  transform: scale(0.96);
+}
+.window.show { display:block; opacity:1; transform: scale(1); }
+.window.minimized { /* visually marked minimized (display:none actually used) */ }
+
+/* title bar */
+.title-bar {
+  background: linear-gradient(90deg,#5462a4,#27366a);
+  color: white;
+  padding: 6px 10px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  cursor: move;
+  user-select: none;
+  border-bottom: 2px solid #333;
+}
+.title-left { display:flex; gap:8px; align-items:center; }
+.title-text { font-weight: bold; }
+.title-controls { display:flex; gap:6px; }
+.title-controls button {
+  border: 1px solid #aaa;
+  background: linear-gradient(to bottom,#ccc,#999);
+  padding: 2px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  line-height: 1;
+}
+
+/* content */
+.window-content {
+  background: #f7faff;
+  padding: 12px;
+  border-radius: 0 0 6px 6px;
+  box-shadow: inset 0 0 6px rgba(0,0,0,0.06);
+}
+
+/* vinyl */
+.vinyl-player { text-align:center; }
+.turntable { position:relative; width:200px; height:200px; margin: 8px auto; }
+.record { width:100%; border-radius:50%; animation: spin 5s linear infinite; animation-play-state: paused; }
+.arm { width:4px; height:100px; background:black; position:absolute; top:20px; left:120px; transform:rotate(30deg); transform-origin:top left; }
+@keyframes spin { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }
+.vinyl-player button { margin-top:8px; padding:6px 12px; border-radius:6px; border:2px solid #444; cursor:pointer; font-size:16px; }
+
+/* taskbar */
+.taskbar {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: var(--taskbar-height);
+  background: linear-gradient(to top,#245edb,#3a79f2);
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding: 4px 8px;
+  box-sizing: border-box;
+  border-top: 2px solid #1b4aa5;
+  z-index: 300;
+}
+.start {
+  background: linear-gradient(to bottom,#4ca64c,#3d8b3d);
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor:pointer;
+  color: white;
+  font-weight: bold;
+  box-shadow: inset 0 1px #9fd89f;
+  user-select: none;
+}
+.taskbar-buttons { display:flex; gap:6px; align-items:center; flex:1; overflow-x:auto; padding:0 6px; }
+.taskbar-buttons button {
+  background: #cdd9f3;
+  border: 1px solid #99aacc;
+  padding: 4px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.taskbar-buttons button.active {
+  background: #eef3ff;
+  border: 1px solid #5577bb;
+}
+.clock { color:white; padding:0 10px; font-family: 'VT323', monospace; user-select: none; }
+
+/* start menu */
+.start-menu {
+  position: fixed;
+  left: 6px;
+  bottom: calc(var(--taskbar-height) + 6px);
+  width: 220px;
+  background: #fff;
+  border: 2px solid #245edb;
+  display: none;
+  flex-direction: column;
+  z-index: 400;
+  box-shadow: 4px 4px 12px rgba(0,0,0,0.3);
+}
+.start-menu button {
+  border: none;
+  background: none;
+  padding: 10px;
+  text-align:left;
+  cursor:pointer;
+  width:100%;
+}
+.start-menu button:hover { background:#cce0ff; }
+
+/* minesweeper board */
+.mines-controls { display:flex; gap:8px; align-items:center; margin-bottom:8px; }
+.mines-board { display:grid; gap:2px; background:transparent; user-select:none; }
+.mines-cell {
+  width:28px; height:28px; display:flex; align-items:center; justify-content:center;
+  background:#e0e7ff; border:1px solid #9aaedb; font-weight:bold; cursor:pointer; font-size:14px;
+  box-shadow: inset 0 -2px rgba(0,0,0,0.06);
+}
+.mines-cell.revealed { background:#f8fbff; cursor:default; box-shadow:none; border:1px solid #c9d6f3; }
+.mines-cell.mine { background:#f7d6d6; }
+.mines-cell.flag { background:#ffd; color:#c33; }
+
+/* small screen */
+@media (max-width:520px) {
+  .window { width: 90%; left:5%; top:60px; }
+  .turntable { width:160px; height:160px; }
+  .mines-cell { width:24px; height:24px; font-size:13px; }
+}

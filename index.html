@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Untitled</title>
+  <link rel="stylesheet" href="./style.css">
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Retro Desktop — XP Style + Minesweeper</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="desktop" id="desktop">
+    <!-- Desktop icons -->
+    <div class="icon" onclick="openWindow('about')">
+      <img src="https://cdn-icons-png.flaticon.com/128/5948/5948565.png" alt="About" />
+      <span>About Me</span>
+    </div>
+    <div class="icon" onclick="openWindow('likes')">
+      <img src="https://cdn-icons-png.flaticon.com/128/3917/3917688.png" alt="Likes" />
+      <span>Likes</span>
+    </div>
+    <div class="icon" onclick="openWindow('dni')">
+      <img src="https://cdn-icons-png.flaticon.com/128/542/542689.png" alt="DNI" />
+      <span>DNI</span>
+    </div>
+    <div class="icon" onclick="openWindow('music')">
+      <img src="https://cdn-icons-png.flaticon.com/128/727/727218.png" alt="Music" />
+      <span>Music player</span>
+    </div>
+    <div class="icon" onclick="openWindow('mines')">
+      <img src="https://cdn-icons-png.flaticon.com/128/3003/3003989.png" alt="Minesweeper" />
+      <span>Minesweeper</span>
+    </div>
+
+    <!-- Windows -->
+    <div class="window" id="about" data-title="About Me" style="left:50px;top:40px;">
+      <div class="title-bar">
+        <div class="title-left"><span class="title-text">About Me</span></div>
+        <div class="title-controls">
+          <button class="min-btn" title="Minimize" onclick="minimizeWindow('about', event)">—</button>
+          <button class="close-btn" title="Close" onclick="closeWindow('about', event)">X</button>
+        </div>
+      </div>
+      <div class="window-content">
+        <p>WIP</p>
+        <img src="https://placekitten.com/200/150" alt="cat" />
+      </div>
+    </div>
+
+    <div class="window" id="likes" data-title="Likes/Dislikes" style="left:420px;top:80px;">
+      <div class="title-bar">
+        <div class="title-left"><span class="title-text">Likes/Dislikes</span></div>
+        <div class="title-controls">
+          <button class="min-btn" title="Minimize" onclick="minimizeWindow('likes', event)">—</button>
+          <button class="close-btn" title="Close" onclick="closeWindow('likes', event)">X</button>
+        </div>
+      </div>
+      <div class="window-content">
+        <p><strong>Likes:</strong> a bunch of music and WIP</p>
+        <p><strong>Dislikes:</strong> WIP</p>
+      </div>
+    </div>
+
+    <div class="window" id="dni" data-title="DNI" style="left:120px;top:260px;">
+      <div class="title-bar">
+        <div class="title-left"><span class="title-text">DNI</span></div>
+        <div class="title-controls">
+          <button class="min-btn" title="Minimize" onclick="minimizeWindow('dni', event)">—</button>
+          <button class="close-btn" title="Close" onclick="closeWindow('dni', event)">X</button>
+        </div>
+      </div>
+      <div class="window-content">
+        <ul>
+          <li>smth</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="window" id="music" data-title="Vinyl Player" <div class="window" id="music" style="left:500px;top:260px;">
+  <div class="title-bar">
+    <div class="title-left"><span class="title-text">Vinyl Player</span></div>
+    <div class="title-controls">
+      <button class="min-btn" title="Minimize" onclick="minimizeWindow('music', event)">—</button>
+      <button class="close-btn" title="Close" onclick="closeWindow('music', event)">X</button>
+    </div>
+  </div>
+  <div class="window-content">
+    <div class="vinyl-player">
+      <div class="turntable">
+        <img src="https://vivid-vinyl.com/wp-content/uploads/2023/09/500-VIVID-VINYL-Pumpkin.png" class="record" id="record">
+        <div class="arm"></div>
+      </div>
+
+      <!-- Invisible YouTube Embed -->
+      <div id="player"></div>
+      <div><button onclick="togglePlay()">may be broken i dunno</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Minesweeper window -->
+<div class="window" id="mines" data-title="Minesweeper" style="left:260px;top:120px; width:420px;">
+  <div class="title-bar">
+    <div class="title-left"><span class="title-text">Minesweeper</span></div>
+    <div class="title-controls">
+      <button class="min-btn" title="Minimize" onclick="minimizeWindow('mines', event)">—</button>
+      <button class="close-btn" title="Close" onclick="closeWindow('mines', event)">X</button>
+    </div>
+  </div>
+  <div class="window-content">
+    <div class="mines-controls">
+      <button id="ms-restart">Restart</button>
+      <span id="ms-status" aria-live="polite">12×12 • 25 mines</span>
+    </div>
+    <div id="mines-board" class="mines-board" tabindex="0"></div>
+    <p style="font-size:13px;margin-top:8px;">Left-click to reveal, right-click to flag. May be broken aswell.</p>
+  </div>
+</div>
+
+
+  <!-- Taskbar / Start menu -->
+  <div class="taskbar" id="taskbar">
+    <div class="start" id="start-button" onclick="toggleStartMenu()">Start</div>
+    <div class="taskbar-buttons" id="taskbar-buttons" aria-live="polite"></div>
+    <div class="clock" id="clock">00:00</div>
+  </div>
+
+  <div class="start-menu" id="start-menu">
+    <button onclick="alert('Opening My Documents...')">Links</button>
+    <button onclick="alert('Opening Control Panel...')">Send some anonymous stuff</button>
+    <button onclick="alert('Shutting down...')">Goodbye D:</button>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
+<!-- partial -->
+  <script  src="./script.js"></script>
+
+</body>
+</html>
